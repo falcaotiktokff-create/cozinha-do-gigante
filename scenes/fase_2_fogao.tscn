@@ -1,0 +1,170 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/LevelController.gd" id="1_ctrl"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/HorizontalCamera.gd" id="3_camera"]
+[ext_resource type="PackedScene" path="res://scenes/Platform.tscn" id="4_plat"]
+[ext_resource type="PackedScene" path="res://scenes/objects/EsponjaTrampolim.tscn" id="5_esponja"]
+[ext_resource type="PackedScene" path="res://scenes/objects/TorradeiraCatapulta.tscn" id="6_torradeira"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ChapaFogao.tscn" id="7_chapa"]
+[ext_resource type="PackedScene" path="res://scenes/objects/Checkpoint.tscn" id="8_cp"]
+[ext_resource type="PackedScene" path="res://scenes/objects/LinhaChegada.tscn" id="9_finish"]
+[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="10_hud"]
+[ext_resource type="PackedScene" path="res://scenes/TemperoModal.tscn" id="11_modal"]
+
+[node name="Fase2Fogao" type="Node2D"]
+script = ExtResource("1_ctrl")
+level_name = "Fase 2: Fogao e Forno"
+next_level_path = "res://scenes/fase_1_pia.tscn"
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="WarmOrangeWall" type="ColorRect" parent="Background"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.96, 0.72, 0.5, 1)
+
+[node name="UpperOvenBand" type="ColorRect" parent="Background"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 250.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.99, 0.82, 0.64, 1)
+
+[node name="HoodStripe" type="ColorRect" parent="Background"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 250.0
+offset_bottom = 268.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.76, 0.44, 0.24, 1)
+
+[node name="EmberAbyssShade" type="ColorRect" parent="Background"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -95.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.32, 0.1, 0.06, 0.88)
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Platforms" type="Node2D" parent="World"]
+
+[node name="PlatStart" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(0, 520)
+platform_width = 360.0
+platform_height = 48.0
+base_color = Color(0.28, 0.24, 0.24, 1)
+top_color = Color(0.56, 0.5, 0.48, 1)
+
+[node name="PlatSafe1" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(790, 460)
+platform_width = 200.0
+base_color = Color(0.28, 0.24, 0.24, 1)
+top_color = Color(0.56, 0.5, 0.48, 1)
+
+[node name="PlatAfterToaster1" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(1370, 420)
+platform_width = 240.0
+base_color = Color(0.28, 0.24, 0.24, 1)
+top_color = Color(0.56, 0.5, 0.48, 1)
+
+[node name="PlatCheckpoint" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(2320, 380)
+platform_width = 340.0
+platform_height = 36.0
+base_color = Color(0.24, 0.22, 0.22, 1)
+top_color = Color(0.64, 0.58, 0.54, 1)
+
+[node name="PlatToaster2Base" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(2780, 460)
+platform_width = 180.0
+base_color = Color(0.28, 0.24, 0.24, 1)
+top_color = Color(0.56, 0.5, 0.48, 1)
+
+[node name="PlatOvenShelf" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(3380, 360)
+platform_width = 200.0
+base_color = Color(0.28, 0.24, 0.24, 1)
+top_color = Color(0.56, 0.5, 0.48, 1)
+
+[node name="PlatSpongeOven" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(3970, 520)
+platform_width = 170.0
+base_color = Color(0.28, 0.24, 0.24, 1)
+top_color = Color(0.56, 0.5, 0.48, 1)
+
+[node name="PlatHighToaster" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(4260, 310)
+platform_width = 200.0
+base_color = Color(0.28, 0.24, 0.24, 1)
+top_color = Color(0.56, 0.5, 0.48, 1)
+
+[node name="PlatFinish" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(4840, 360)
+platform_width = 360.0
+platform_height = 42.0
+base_color = Color(0.24, 0.22, 0.22, 1)
+top_color = Color(0.98, 0.86, 0.46, 1)
+
+[node name="Objects" type="Node2D" parent="World"]
+
+[node name="Chapa1" parent="World/Objects" instance=ExtResource("7_chapa")]
+position = Vector2(470, 500)
+plate_width = 200.0
+
+[node name="Torradeira1" parent="World/Objects" instance=ExtResource("6_torradeira")]
+position = Vector2(910, 404)
+launch_velocity = Vector2(640, -780)
+
+[node name="Chapa2" parent="World/Objects" instance=ExtResource("7_chapa")]
+position = Vector2(1720, 420)
+plate_width = 180.0
+
+[node name="Chapa3" parent="World/Objects" instance=ExtResource("7_chapa")]
+position = Vector2(2020, 380)
+plate_width = 180.0
+
+[node name="Checkpoint" parent="World/Objects" instance=ExtResource("8_cp")]
+position = Vector2(2490, 380)
+
+[node name="Torradeira2" parent="World/Objects" instance=ExtResource("6_torradeira")]
+position = Vector2(2870, 404)
+launch_velocity = Vector2(660, -800)
+
+[node name="Chapa4" parent="World/Objects" instance=ExtResource("7_chapa")]
+position = Vector2(3690, 420)
+plate_width = 170.0
+
+[node name="EsponjaOven" parent="World/Objects" instance=ExtResource("5_esponja")]
+position = Vector2(4055, 494)
+
+[node name="Torradeira3" parent="World/Objects" instance=ExtResource("6_torradeira")]
+position = Vector2(4380, 254)
+launch_velocity = Vector2(640, -740)
+
+[node name="LinhaChegada" parent="World/Objects" instance=ExtResource("9_finish")]
+position = Vector2(5040, 360)
+
+[node name="Player" parent="World" instance=ExtResource("2_player")]
+position = Vector2(120, 460)
+
+[node name="HorizontalCamera" type="Camera2D" parent="World"]
+position = Vector2(640, 360)
+script = ExtResource("3_camera")
+target_path = NodePath("../Player")
+
+[node name="HUD" parent="." instance=ExtResource("10_hud")]
+
+[node name="TemperoModal" parent="." instance=ExtResource("11_modal")]

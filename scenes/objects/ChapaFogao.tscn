@@ -1,0 +1,36 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/ChapaFogao.gd" id="1_chapa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plate"]
+size = Vector2(180, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_heat"]
+size = Vector2(172, 14)
+
+[node name="ChapaFogao" type="StaticBody2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_chapa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(90, 14)
+shape = SubResource("RectangleShape2D_plate")
+
+[node name="BaseRect" type="ColorRect" parent="."]
+offset_right = 180.0
+offset_bottom = 28.0
+color = Color(0.54, 0.08, 0.08, 1)
+
+[node name="TopRect" type="ColorRect" parent="."]
+offset_right = 180.0
+offset_bottom = 8.0
+color = Color(0.72, 0.14, 0.12, 1)
+
+[node name="HeatArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HeatArea"]
+position = Vector2(90, -5)
+shape = SubResource("RectangleShape2D_heat")

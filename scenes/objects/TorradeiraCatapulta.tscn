@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/TorradeiraCatapulta.gd" id="1_torradeira"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_toaster"]
+size = Vector2(76, 62)
+
+[node name="TorradeiraCatapulta" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_torradeira")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 26)
+shape = SubResource("RectangleShape2D_toaster")
+
+[node name="BodyGray" type="ColorRect" parent="."]
+offset_left = -38.0
+offset_top = 0.0
+offset_right = 38.0
+offset_bottom = 56.0
+color = Color(0.48, 0.51, 0.56, 1)
+
+[node name="SlotDark" type="ColorRect" parent="BodyGray"]
+offset_left = 10.0
+offset_top = 6.0
+offset_right = 66.0
+offset_bottom = 14.0
+color = Color(0.18, 0.18, 0.2, 1)
+
+[node name="Lever" type="ColorRect" parent="BodyGray"]
+offset_left = 74.0
+offset_top = 20.0
+offset_right = 84.0
+offset_bottom = 32.0
+color = Color(0.24, 0.24, 0.26, 1)
+
+[node name="TopOrange" type="ColorRect" parent="."]
+offset_left = -30.0
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 4.0
+color = Color(0.96, 0.48, 0.12, 1)

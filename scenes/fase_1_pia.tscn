@@ -1,0 +1,185 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/LevelController.gd" id="1_ctrl"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/HorizontalCamera.gd" id="3_camera"]
+[ext_resource type="PackedScene" path="res://scenes/Platform.tscn" id="4_plat"]
+[ext_resource type="PackedScene" path="res://scenes/objects/EsponjaTrampolim.tscn" id="5_esponja"]
+[ext_resource type="PackedScene" path="res://scenes/objects/Checkpoint.tscn" id="6_cp"]
+[ext_resource type="PackedScene" path="res://scenes/objects/LinhaChegada.tscn" id="7_finish"]
+[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="8_hud"]
+[ext_resource type="PackedScene" path="res://scenes/TemperoModal.tscn" id="9_modal"]
+
+[node name="Fase1Pia" type="Node2D"]
+script = ExtResource("1_ctrl")
+level_name = "Fase 1: Pia e Balcao"
+next_level_path = "res://scenes/fase_2_fogao.tscn"
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="SkyBlueWall" type="ColorRect" parent="Background"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.68, 0.86, 0.96, 1)
+
+[node name="UpperTiles" type="ColorRect" parent="Background"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 260.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.8, 0.92, 0.99, 1)
+
+[node name="TileBorder" type="ColorRect" parent="Background"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 260.0
+offset_bottom = 276.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.52, 0.74, 0.88, 1)
+
+[node name="SinkWaterShade" type="ColorRect" parent="Background"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -90.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.22, 0.48, 0.68, 0.85)
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Platforms" type="Node2D" parent="World"]
+
+[node name="PlatStart" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(0, 540)
+platform_width = 380.0
+platform_height = 48.0
+base_color = Color(0.36, 0.48, 0.56, 1)
+top_color = Color(0.88, 0.94, 0.98, 1)
+
+[node name="Plat1" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(490, 510)
+platform_width = 180.0
+base_color = Color(0.36, 0.48, 0.56, 1)
+top_color = Color(0.88, 0.94, 0.98, 1)
+
+[node name="Plat2" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(780, 460)
+platform_width = 190.0
+base_color = Color(0.36, 0.48, 0.56, 1)
+top_color = Color(0.88, 0.94, 0.98, 1)
+
+[node name="PlatSponge1" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(1080, 540)
+platform_width = 200.0
+base_color = Color(0.36, 0.48, 0.56, 1)
+top_color = Color(0.88, 0.94, 0.98, 1)
+
+[node name="PlatHigh1" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(1360, 310)
+platform_width = 220.0
+base_color = Color(0.36, 0.48, 0.56, 1)
+top_color = Color(0.88, 0.94, 0.98, 1)
+
+[node name="PlatMidDrop" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(1710, 410)
+platform_width = 170.0
+base_color = Color(0.36, 0.48, 0.56, 1)
+top_color = Color(0.88, 0.94, 0.98, 1)
+
+[node name="PlatSponge2" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(1990, 540)
+platform_width = 180.0
+base_color = Color(0.36, 0.48, 0.56, 1)
+top_color = Color(0.88, 0.94, 0.98, 1)
+
+[node name="PlatCheckpoint" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(2320, 380)
+platform_width = 320.0
+platform_height = 36.0
+base_color = Color(0.3, 0.44, 0.52, 1)
+top_color = Color(0.88, 0.96, 0.98, 1)
+
+[node name="PlatPrecision1" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(2760, 380)
+platform_width = 130.0
+base_color = Color(0.36, 0.48, 0.56, 1)
+top_color = Color(0.88, 0.94, 0.98, 1)
+
+[node name="PlatPrecision2" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(3020, 340)
+platform_width = 130.0
+base_color = Color(0.36, 0.48, 0.56, 1)
+top_color = Color(0.88, 0.94, 0.98, 1)
+
+[node name="PlatSponge3" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(3280, 520)
+platform_width = 180.0
+base_color = Color(0.36, 0.48, 0.56, 1)
+top_color = Color(0.88, 0.94, 0.98, 1)
+
+[node name="PlatSpongeChain" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(3600, 320)
+platform_width = 180.0
+base_color = Color(0.36, 0.48, 0.56, 1)
+top_color = Color(0.88, 0.94, 0.98, 1)
+
+[node name="PlatUpperShelf" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(3960, 220)
+platform_width = 220.0
+base_color = Color(0.36, 0.48, 0.56, 1)
+top_color = Color(0.88, 0.94, 0.98, 1)
+
+[node name="PlatFinalApproach" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(4320, 380)
+platform_width = 180.0
+base_color = Color(0.36, 0.48, 0.56, 1)
+top_color = Color(0.88, 0.94, 0.98, 1)
+
+[node name="PlatFinish" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(4640, 380)
+platform_width = 340.0
+platform_height = 42.0
+base_color = Color(0.3, 0.44, 0.52, 1)
+top_color = Color(0.98, 0.92, 0.65, 1)
+
+[node name="Objects" type="Node2D" parent="World"]
+
+[node name="Esponja1" parent="World/Objects" instance=ExtResource("5_esponja")]
+position = Vector2(1180, 514)
+
+[node name="Esponja2" parent="World/Objects" instance=ExtResource("5_esponja")]
+position = Vector2(2080, 514)
+
+[node name="Checkpoint" parent="World/Objects" instance=ExtResource("6_cp")]
+position = Vector2(2480, 380)
+
+[node name="Esponja3" parent="World/Objects" instance=ExtResource("5_esponja")]
+position = Vector2(3370, 494)
+
+[node name="Esponja4" parent="World/Objects" instance=ExtResource("5_esponja")]
+position = Vector2(3690, 294)
+
+[node name="LinhaChegada" parent="World/Objects" instance=ExtResource("7_finish")]
+position = Vector2(4840, 380)
+
+[node name="Player" parent="World" instance=ExtResource("2_player")]
+position = Vector2(120, 480)
+
+[node name="HorizontalCamera" type="Camera2D" parent="World"]
+position = Vector2(640, 360)
+script = ExtResource("3_camera")
+target_path = NodePath("../Player")
+
+[node name="HUD" parent="." instance=ExtResource("8_hud")]
+
+[node name="TemperoModal" parent="." instance=ExtResource("9_modal")]
