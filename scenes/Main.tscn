@@ -1,0 +1,65 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/Main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/PlatformSpawner.gd" id="3_spawner"]
+[ext_resource type="Script" path="res://scripts/HorizontalCamera.gd" id="4_camera"]
+[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="5_hud"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="WallBase" type="ColorRect" parent="Background"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.18, 0.14, 0.12, 1)
+
+[node name="UpperBacksplash" type="ColorRect" parent="Background"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 260.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.24, 0.19, 0.16, 1)
+
+[node name="TileStripe" type="ColorRect" parent="Background"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 260.0
+offset_bottom = 280.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.32, 0.25, 0.2, 1)
+
+[node name="AbyssShade" type="ColorRect" parent="Background"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -90.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.08, 0.06, 0.06, 0.85)
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="PlatformSpawner" type="Node2D" parent="World"]
+script = ExtResource("3_spawner")
+
+[node name="Player" parent="World" instance=ExtResource("2_player")]
+position = Vector2(160, 460)
+
+[node name="HorizontalCamera" type="Camera2D" parent="World"]
+position = Vector2(640, 360)
+script = ExtResource("4_camera")
+target_path = NodePath("../Player")
+
+[node name="HUD" parent="." instance=ExtResource("5_hud")]
