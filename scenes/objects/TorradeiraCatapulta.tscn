@@ -1,9 +1,10 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/objects/TorradeiraCatapulta.gd" id="1_torradeira"]
+[ext_resource type="Texture2D" path="res://assets/torradeira.png" id="2_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_toaster"]
-size = Vector2(76, 62)
+size = Vector2(80, 64)
 
 [node name="TorradeiraCatapulta" type="Area2D"]
 collision_layer = 0
@@ -11,33 +12,60 @@ collision_mask = 1
 script = ExtResource("1_torradeira")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 26)
+position = Vector2(0, 24)
 shape = SubResource("RectangleShape2D_toaster")
 
-[node name="BodyGray" type="ColorRect" parent="."]
+[node name="VisualPivot" type="Node2D" parent="."]
+position = Vector2(0, 56)
+
+[node name="Sprite2D" type="Sprite2D" parent="VisualPivot"]
+position = Vector2(0, -40)
+scale = Vector2(0.21, 0.21)
+texture = ExtResource("2_tex")
+
+[node name="FallbackVisual" type="Node2D" parent="VisualPivot"]
+visible = false
+
+[node name="BodyGray" type="ColorRect" parent="VisualPivot/FallbackVisual"]
 offset_left = -38.0
-offset_top = 0.0
+offset_top = -56.0
 offset_right = 38.0
-offset_bottom = 56.0
+offset_bottom = 0.0
 color = Color(0.48, 0.51, 0.56, 1)
 
-[node name="SlotDark" type="ColorRect" parent="BodyGray"]
-offset_left = 10.0
-offset_top = 6.0
-offset_right = 66.0
-offset_bottom = 14.0
-color = Color(0.18, 0.18, 0.2, 1)
-
-[node name="Lever" type="ColorRect" parent="BodyGray"]
-offset_left = 74.0
-offset_top = 20.0
-offset_right = 84.0
-offset_bottom = 32.0
-color = Color(0.24, 0.24, 0.26, 1)
-
-[node name="TopOrange" type="ColorRect" parent="."]
+[node name="TopOrange" type="ColorRect" parent="VisualPivot/FallbackVisual"]
 offset_left = -30.0
-offset_top = -10.0
+offset_top = -64.0
 offset_right = 30.0
-offset_bottom = 4.0
+offset_bottom = -52.0
 color = Color(0.96, 0.48, 0.12, 1)
+
+[node name="SmokeParticles" type="CPUParticles2D" parent="."]
+position = Vector2(0, -16)
+emitting = false
+amount = 16
+lifetime = 0.65
+direction = Vector2(0, -1)
+spread = 28.0
+gravity = Vector2(0, -45)
+initial_velocity_min = 30.0
+initial_velocity_max = 65.0
+scale_amount_min = 4.0
+scale_amount_max = 9.0
+color = Color(0.92, 0.9, 0.88, 0.55)
+
+[node name="SparkBurstParticles" type="CPUParticles2D" parent="."]
+position = Vector2(0, -16)
+emitting = false
+amount = 26
+lifetime = 0.45
+one_shot = true
+explosiveness = 0.92
+direction = Vector2(0.55, -0.85)
+spread = 52.0
+gravity = Vector2(0, 520)
+initial_velocity_min = 160.0
+initial_velocity_max = 360.0
+scale_amount_min = 3.0
+scale_amount_max = 7.0
+color = Color(1, 0.76, 0.22, 1)
