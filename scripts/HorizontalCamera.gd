@@ -1,6 +1,6 @@
 extends Camera2D
 
-@export var target_path: NodePath
+@export var target_path: NodePath = NodePath("../Player")
 @export var lookahead_x := 180.0
 @export var min_camera_x := 640.0
 @export var fixed_y := 360.0
@@ -15,9 +15,19 @@ var rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	rng.randomize()
+	enabled = true
+	make_current()
+	_resolve_target()
+	global_position = Vector2(min_camera_x, fixed_y)
+
+
+func _resolve_target() -> void:
+	if target != null and is_instance_valid(target):
+		return
 	if target_path != NodePath():
 		target = get_node_or_null(target_path) as Node2D
-	global_position = Vector2(min_camera_x, fixed_y)
+	if target == null and get_parent() != null:
+		target = get_parent().get_node_or_null("Player") as Node2D
 
 
 func shake(intensity: float = 8.0, duration: float = 0.18) -> void:
@@ -27,6 +37,7 @@ func shake(intensity: float = 8.0, duration: float = 0.18) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_resolve_target()
 	if target != null:
 		var desired_x := maxf(min_camera_x, target.global_position.x + lookahead_x)
 		var weight := 1.0 - exp(-follow_speed * delta)
