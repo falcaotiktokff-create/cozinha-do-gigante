@@ -73,6 +73,9 @@ func _trigger_malleable_bounce(player: CharacterBody2D) -> void:
 		is_compressing = false
 		if is_instance_valid(player):
 			player.bounce(bounce_force)
+		var parent_node := get_parent()
+		if parent_node != null and parent_node.has_method("apply_downward_impulse"):
+			parent_node.apply_downward_impulse(260.0 + 140.0 * ratio)
 		wobble_time = 0.0
 		wobble_amount = 0.65 + 0.35 * ratio
 

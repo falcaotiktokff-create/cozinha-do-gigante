@@ -1,15 +1,17 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/LevelController.gd" id="1_ctrl"]
 [ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="2_player"]
 [ext_resource type="Script" path="res://scripts/HorizontalCamera.gd" id="3_camera"]
 [ext_resource type="PackedScene" path="res://scenes/Platform.tscn" id="4_plat"]
-[ext_resource type="PackedScene" path="res://scenes/objects/EsponjaTrampolim.tscn" id="5_esponja"]
-[ext_resource type="PackedScene" path="res://scenes/objects/Checkpoint.tscn" id="6_cp"]
-[ext_resource type="PackedScene" path="res://scenes/objects/EstacaoEquipamento.tscn" id="7_equip"]
-[ext_resource type="PackedScene" path="res://scenes/objects/LinhaChegada.tscn" id="8_finish"]
-[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="9_hud"]
-[ext_resource type="PackedScene" path="res://scenes/grao_acucar.tscn" id="10_sugar"]
+[ext_resource type="PackedScene" path="res://scenes/prato_flutuante.tscn" id="5_prato"]
+[ext_resource type="PackedScene" path="res://scenes/objects/agua_pia.tscn" id="6_agua"]
+[ext_resource type="PackedScene" path="res://scenes/objects/EsponjaTrampolim.tscn" id="7_esponja"]
+[ext_resource type="PackedScene" path="res://scenes/objects/Checkpoint.tscn" id="8_cp"]
+[ext_resource type="PackedScene" path="res://scenes/objects/EstacaoEquipamento.tscn" id="9_equip"]
+[ext_resource type="PackedScene" path="res://scenes/objects/LinhaChegada.tscn" id="10_finish"]
+[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="11_hud"]
+[ext_resource type="PackedScene" path="res://scenes/grao_acucar.tscn" id="12_sugar"]
 
 [node name="Fase1Pia" type="Node2D"]
 script = ExtResource("1_ctrl")
@@ -27,7 +29,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.68, 0.86, 0.96, 1)
+color = Color(0.74, 0.89, 0.96, 1)
 
 [node name="UpperTiles" type="ColorRect" parent="Background"]
 anchors_preset = 10
@@ -35,7 +37,7 @@ anchor_right = 1.0
 offset_bottom = 260.0
 grow_horizontal = 2
 mouse_filter = 2
-color = Color(0.8, 0.92, 0.99, 1)
+color = Color(0.84, 0.94, 0.99, 1)
 
 [node name="TileBorder" type="ColorRect" parent="Background"]
 anchors_preset = 10
@@ -44,186 +46,166 @@ offset_top = 260.0
 offset_bottom = 276.0
 grow_horizontal = 2
 mouse_filter = 2
-color = Color(0.52, 0.74, 0.88, 1)
-
-[node name="SinkWaterShade" type="ColorRect" parent="Background"]
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -90.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
-color = Color(0.22, 0.48, 0.68, 0.85)
+color = Color(0.56, 0.78, 0.88, 1)
 
 [node name="World" type="Node2D" parent="."]
 
-[node name="Platforms" type="Node2D" parent="World"]
+[node name="Counters" type="Node2D" parent="World"]
 
-[node name="PlatStart" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(0, 540)
-platform_width = 380.0
-platform_height = 48.0
-base_color = Color(0.36, 0.48, 0.56, 1)
-top_color = Color(0.88, 0.94, 0.98, 1)
-
-[node name="Plat1" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(490, 510)
-platform_width = 180.0
-base_color = Color(0.36, 0.48, 0.56, 1)
-top_color = Color(0.88, 0.94, 0.98, 1)
-
-[node name="Plat2" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(780, 460)
-platform_width = 190.0
-base_color = Color(0.36, 0.48, 0.56, 1)
-top_color = Color(0.88, 0.94, 0.98, 1)
-
-[node name="PlatSponge1" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(1080, 540)
-platform_width = 200.0
-base_color = Color(0.36, 0.48, 0.56, 1)
-top_color = Color(0.88, 0.94, 0.98, 1)
-
-[node name="PlatHigh1" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(1360, 310)
-platform_width = 220.0
-base_color = Color(0.36, 0.48, 0.56, 1)
-top_color = Color(0.88, 0.94, 0.98, 1)
-
-[node name="PlatMidDrop" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(1710, 410)
-platform_width = 170.0
-base_color = Color(0.36, 0.48, 0.56, 1)
-top_color = Color(0.88, 0.94, 0.98, 1)
-
-[node name="PlatSponge2" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(1990, 540)
-platform_width = 180.0
-base_color = Color(0.36, 0.48, 0.56, 1)
-top_color = Color(0.88, 0.94, 0.98, 1)
-
-[node name="PlatCheckpoint" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(2320, 420)
-platform_width = 380.0
-platform_height = 36.0
-base_color = Color(0.3, 0.44, 0.52, 1)
-top_color = Color(0.88, 0.96, 0.98, 1)
-
-[node name="PlatDoubleJump1" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(2830, 270)
-platform_width = 180.0
-base_color = Color(0.36, 0.48, 0.56, 1)
-top_color = Color(0.88, 0.94, 0.98, 1)
-
-[node name="PlatDoubleJump2" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(3140, 175)
-platform_width = 180.0
-base_color = Color(0.36, 0.48, 0.56, 1)
-top_color = Color(0.88, 0.94, 0.98, 1)
-
-[node name="PlatSponge3" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(3460, 480)
-platform_width = 180.0
-base_color = Color(0.36, 0.48, 0.56, 1)
-top_color = Color(0.88, 0.94, 0.98, 1)
-
-[node name="PlatHighClimb" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(3780, 230)
-platform_width = 190.0
-base_color = Color(0.36, 0.48, 0.56, 1)
-top_color = Color(0.88, 0.94, 0.98, 1)
-
-[node name="PlatUpperStep" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(4110, 165)
-platform_width = 190.0
-base_color = Color(0.36, 0.48, 0.56, 1)
-top_color = Color(0.88, 0.94, 0.98, 1)
-
-[node name="PlatFinish" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(4460, 340)
+[node name="BalcaoInicio" parent="World/Counters" instance=ExtResource("4_plat")]
+position = Vector2(0, 520)
 platform_width = 340.0
-platform_height = 42.0
-base_color = Color(0.3, 0.44, 0.52, 1)
+platform_height = 220.0
+base_color = Color(0.38, 0.5, 0.58, 1)
+top_color = Color(0.92, 0.96, 0.98, 1)
+
+[node name="BalcaoCheckpoint" parent="World/Counters" instance=ExtResource("4_plat")]
+position = Vector2(2460, 440)
+platform_width = 380.0
+platform_height = 300.0
+base_color = Color(0.32, 0.46, 0.54, 1)
+top_color = Color(0.92, 0.97, 0.98, 1)
+
+[node name="PrateleiraAlta" parent="World/Counters" instance=ExtResource("4_plat")]
+position = Vector2(3980, 300)
+platform_width = 230.0
+platform_height = 24.0
+base_color = Color(0.42, 0.52, 0.6, 1)
+top_color = Color(0.94, 0.97, 0.99, 1)
+one_way = true
+
+[node name="BalcaoChegada" parent="World/Counters" instance=ExtResource("4_plat")]
+position = Vector2(4740, 520)
+platform_width = 360.0
+platform_height = 220.0
+base_color = Color(0.32, 0.46, 0.54, 1)
 top_color = Color(0.98, 0.92, 0.65, 1)
+
+[node name="PratosFlutuantes" type="Node2D" parent="World"]
+
+[node name="Prato1" parent="World/PratosFlutuantes" instance=ExtResource("5_prato")]
+position = Vector2(510, 554)
+plate_width = 200.0
+
+[node name="Prato2" parent="World/PratosFlutuantes" instance=ExtResource("5_prato")]
+position = Vector2(820, 554)
+plate_width = 190.0
+
+[node name="PratoEsponja1" parent="World/PratosFlutuantes" instance=ExtResource("5_prato")]
+position = Vector2(1150, 554)
+plate_width = 220.0
+
+[node name="Esponja1" parent="World/PratosFlutuantes/PratoEsponja1" instance=ExtResource("7_esponja")]
+position = Vector2(0, -24)
+
+[node name="Prato3" parent="World/PratosFlutuantes" instance=ExtResource("5_prato")]
+position = Vector2(1520, 554)
+plate_width = 210.0
+
+[node name="Prato4" parent="World/PratosFlutuantes" instance=ExtResource("5_prato")]
+position = Vector2(1850, 554)
+plate_width = 180.0
+
+[node name="PratoEsponja2" parent="World/PratosFlutuantes" instance=ExtResource("5_prato")]
+position = Vector2(2180, 554)
+plate_width = 210.0
+
+[node name="Esponja2" parent="World/PratosFlutuantes/PratoEsponja2" instance=ExtResource("7_esponja")]
+position = Vector2(0, -24)
+
+[node name="Prato5" parent="World/PratosFlutuantes" instance=ExtResource("5_prato")]
+position = Vector2(3040, 554)
+plate_width = 190.0
+
+[node name="Prato6" parent="World/PratosFlutuantes" instance=ExtResource("5_prato")]
+position = Vector2(3370, 554)
+plate_width = 180.0
+
+[node name="PratoEsponja3" parent="World/PratosFlutuantes" instance=ExtResource("5_prato")]
+position = Vector2(3710, 554)
+plate_width = 220.0
+
+[node name="Esponja3" parent="World/PratosFlutuantes/PratoEsponja3" instance=ExtResource("7_esponja")]
+position = Vector2(0, -24)
+
+[node name="Prato7" parent="World/PratosFlutuantes" instance=ExtResource("5_prato")]
+position = Vector2(4120, 554)
+plate_width = 190.0
+
+[node name="Prato8" parent="World/PratosFlutuantes" instance=ExtResource("5_prato")]
+position = Vector2(4450, 554)
+plate_width = 180.0
 
 [node name="Objects" type="Node2D" parent="World"]
 
-[node name="Esponja1" parent="World/Objects" instance=ExtResource("5_esponja")]
-position = Vector2(1180, 514)
+[node name="Checkpoint" parent="World/Objects" instance=ExtResource("8_cp")]
+position = Vector2(2570, 440)
 
-[node name="Esponja2" parent="World/Objects" instance=ExtResource("5_esponja")]
-position = Vector2(2080, 514)
-
-[node name="Checkpoint" parent="World/Objects" instance=ExtResource("6_cp")]
-position = Vector2(2440, 420)
-
-[node name="EstacaoGelatina" parent="World/Objects" instance=ExtResource("7_equip")]
-position = Vector2(2610, 420)
+[node name="EstacaoGelatina" parent="World/Objects" instance=ExtResource("9_equip")]
+position = Vector2(2730, 440)
 equipment_id = "batedor_gelatina"
 display_name = "Batedor de Gelatina"
 pickup_message = "Batedor de Gelatina equipado! Pulo Duplo liberado!"
 
-[node name="Esponja3" parent="World/Objects" instance=ExtResource("5_esponja")]
-position = Vector2(3550, 454)
-
-[node name="LinhaChegada" parent="World/Objects" instance=ExtResource("8_finish")]
-position = Vector2(4660, 340)
+[node name="LinhaChegada" parent="World/Objects" instance=ExtResource("10_finish")]
+position = Vector2(4940, 520)
 
 [node name="Collectibles" type="Node2D" parent="World"]
 
-[node name="Grao1" parent="World/Collectibles" instance=ExtResource("10_sugar")]
-position = Vector2(580, 470)
+[node name="Grao1" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(510, 495)
 
-[node name="Grao2" parent="World/Collectibles" instance=ExtResource("10_sugar")]
-position = Vector2(875, 420)
+[node name="Grao2" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(820, 495)
 
-[node name="Grao3" parent="World/Collectibles" instance=ExtResource("10_sugar")]
-position = Vector2(1240, 340)
+[node name="Grao3" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(1150, 340)
 
-[node name="Grao4" parent="World/Collectibles" instance=ExtResource("10_sugar")]
-position = Vector2(1470, 265)
+[node name="Grao4" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(1330, 270)
 
-[node name="Grao5" parent="World/Collectibles" instance=ExtResource("10_sugar")]
-position = Vector2(1470, 215)
+[node name="Grao5" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(1520, 495)
 
-[node name="Grao6" parent="World/Collectibles" instance=ExtResource("10_sugar")]
-position = Vector2(1795, 365)
+[node name="Grao6" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(1850, 495)
 
-[node name="Grao7" parent="World/Collectibles" instance=ExtResource("10_sugar")]
-position = Vector2(2150, 320)
+[node name="Grao7" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(2180, 330)
 
-[node name="Grao8" parent="World/Collectibles" instance=ExtResource("10_sugar")]
-position = Vector2(2230, 280)
+[node name="Grao8" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(2320, 280)
 
-[node name="Grao9" parent="World/Collectibles" instance=ExtResource("10_sugar")]
-position = Vector2(2920, 225)
+[node name="Grao9" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(3040, 495)
 
-[node name="Grao10" parent="World/Collectibles" instance=ExtResource("10_sugar")]
-position = Vector2(3230, 125)
+[node name="Grao10" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(3370, 495)
 
-[node name="Grao11" parent="World/Collectibles" instance=ExtResource("10_sugar")]
-position = Vector2(3230, 80)
+[node name="Grao11" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(3710, 320)
 
-[node name="Grao12" parent="World/Collectibles" instance=ExtResource("10_sugar")]
-position = Vector2(3640, 260)
+[node name="Grao12" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(4050, 245)
 
-[node name="Grao13" parent="World/Collectibles" instance=ExtResource("10_sugar")]
-position = Vector2(3875, 180)
+[node name="Grao13" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(4140, 245)
 
-[node name="Grao14" parent="World/Collectibles" instance=ExtResource("10_sugar")]
-position = Vector2(4205, 110)
+[node name="Grao14" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(4450, 495)
 
-[node name="Grao15" parent="World/Collectibles" instance=ExtResource("10_sugar")]
-position = Vector2(4540, 295)
+[node name="Grao15" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(4820, 470)
 
 [node name="Player" parent="World" instance=ExtResource("2_player")]
-position = Vector2(120, 480)
+position = Vector2(120, 460)
+
+[node name="AguaPia" parent="World" instance=ExtResource("6_agua")]
+position = Vector2(0, 560)
 
 [node name="HorizontalCamera" type="Camera2D" parent="World"]
 position = Vector2(640, 360)
 script = ExtResource("3_camera")
 target_path = NodePath("../Player")
 
-[node name="HUD" parent="." instance=ExtResource("9_hud")]
+[node name="HUD" parent="." instance=ExtResource("11_hud")]

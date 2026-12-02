@@ -23,15 +23,20 @@ func _ready() -> void:
 	player.died.connect(_on_player_died)
 	hud.update_dash_status(player.can_dash)
 
-	var objects_root := get_node_or_null("World/Objects")
-	if objects_root:
-		for child in objects_root.get_children():
-			if child.has_signal("activated"):
-				child.activated.connect(_on_checkpoint_activated)
-			if child.has_signal("collected"):
-				child.collected.connect(_on_equipment_collected)
-			if child.has_signal("reached"):
-				child.reached.connect(_on_finish_reached)
+	var world_root := get_node_or_null("World")
+	if world_root:
+		_connect_world_signals(world_root)
+
+
+func _connect_world_signals(node: Node) -> void:
+	for child in node.get_children():
+		if child.has_signal("activated"):
+			child.activated.connect(_on_checkpoint_activated)
+		if child.has_signal("collected"):
+			child.collected.connect(_on_equipment_collected)
+		if child.has_signal("reached"):
+			child.reached.connect(_on_finish_reached)
+		_connect_world_signals(child)
 
 
 func _physics_process(_delta: float) -> void:
