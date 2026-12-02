@@ -12,83 +12,83 @@ size = Vector2(32, 48)
 
 [sub_resource type="AtlasTexture" id="Atlas_crouch_0"]
 atlas = ExtResource("5_crouch")
-region = Rect2(0, 0, 256, 341)
+region = Rect2(0, 0, 224, 224)
 
 [sub_resource type="AtlasTexture" id="Atlas_crouch_1"]
 atlas = ExtResource("5_crouch")
-region = Rect2(256, 0, 256, 341)
+region = Rect2(224, 0, 224, 224)
 
 [sub_resource type="AtlasTexture" id="Atlas_crouch_2"]
 atlas = ExtResource("5_crouch")
-region = Rect2(512, 0, 256, 341)
+region = Rect2(448, 0, 224, 224)
 
 [sub_resource type="AtlasTexture" id="Atlas_crouch_3"]
 atlas = ExtResource("5_crouch")
-region = Rect2(768, 0, 256, 341)
+region = Rect2(672, 0, 224, 224)
 
 [sub_resource type="AtlasTexture" id="Atlas_sprint_0"]
 atlas = ExtResource("4_sprint")
-region = Rect2(0, 0, 256, 341)
+region = Rect2(0, 0, 224, 224)
 
 [sub_resource type="AtlasTexture" id="Atlas_sprint_1"]
 atlas = ExtResource("4_sprint")
-region = Rect2(256, 0, 256, 341)
+region = Rect2(224, 0, 224, 224)
 
 [sub_resource type="AtlasTexture" id="Atlas_sprint_2"]
 atlas = ExtResource("4_sprint")
-region = Rect2(512, 0, 256, 341)
+region = Rect2(448, 0, 224, 224)
 
 [sub_resource type="AtlasTexture" id="Atlas_sprint_3"]
 atlas = ExtResource("4_sprint")
-region = Rect2(768, 0, 256, 341)
+region = Rect2(672, 0, 224, 224)
 
 [sub_resource type="AtlasTexture" id="Atlas_jump_0"]
 atlas = ExtResource("6_jump")
-region = Rect2(0, 0, 256, 341)
+region = Rect2(0, 0, 224, 224)
 
 [sub_resource type="AtlasTexture" id="Atlas_jump_1"]
 atlas = ExtResource("6_jump")
-region = Rect2(256, 0, 256, 341)
+region = Rect2(224, 0, 224, 224)
 
 [sub_resource type="AtlasTexture" id="Atlas_jump_2"]
 atlas = ExtResource("6_jump")
-region = Rect2(512, 0, 256, 341)
+region = Rect2(448, 0, 224, 224)
 
 [sub_resource type="AtlasTexture" id="Atlas_jump_3"]
 atlas = ExtResource("6_jump")
-region = Rect2(768, 0, 256, 341)
+region = Rect2(672, 0, 224, 224)
 
 [sub_resource type="AtlasTexture" id="Atlas_idle_0"]
 atlas = ExtResource("2_idle")
-region = Rect2(0, 0, 256, 341)
+region = Rect2(0, 0, 224, 224)
 
 [sub_resource type="AtlasTexture" id="Atlas_idle_1"]
 atlas = ExtResource("2_idle")
-region = Rect2(256, 0, 256, 341)
+region = Rect2(224, 0, 224, 224)
 
 [sub_resource type="AtlasTexture" id="Atlas_idle_2"]
 atlas = ExtResource("2_idle")
-region = Rect2(512, 0, 256, 341)
+region = Rect2(448, 0, 224, 224)
 
 [sub_resource type="AtlasTexture" id="Atlas_idle_3"]
 atlas = ExtResource("2_idle")
-region = Rect2(768, 0, 256, 341)
+region = Rect2(672, 0, 224, 224)
 
 [sub_resource type="AtlasTexture" id="Atlas_walk_0"]
 atlas = ExtResource("3_walk")
-region = Rect2(0, 0, 256, 341)
+region = Rect2(0, 0, 224, 224)
 
 [sub_resource type="AtlasTexture" id="Atlas_walk_1"]
 atlas = ExtResource("3_walk")
-region = Rect2(256, 0, 256, 341)
+region = Rect2(224, 0, 224, 224)
 
 [sub_resource type="AtlasTexture" id="Atlas_walk_2"]
 atlas = ExtResource("3_walk")
-region = Rect2(512, 0, 256, 341)
+region = Rect2(448, 0, 224, 224)
 
 [sub_resource type="AtlasTexture" id="Atlas_walk_3"]
 atlas = ExtResource("3_walk")
-region = Rect2(768, 0, 256, 341)
+region = Rect2(672, 0, 224, 224)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_player"]
 animations = [{
@@ -213,8 +213,8 @@ position = Vector2(0, 24)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="VisualPivot"]
 texture_filter = 2
-position = Vector2(0, -44)
-scale = Vector2(0.28, 0.28)
+position = Vector2(0, -42)
+scale = Vector2(0.42, 0.42)
 sprite_frames = SubResource("SpriteFrames_player")
 animation = &"idle"
 
