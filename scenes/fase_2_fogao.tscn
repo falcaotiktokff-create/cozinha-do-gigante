@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/LevelController.gd" id="1_ctrl"]
 [ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="2_player"]
@@ -11,11 +11,12 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/EstacaoEquipamento.tscn" id="9_equip"]
 [ext_resource type="PackedScene" path="res://scenes/objects/LinhaChegada.tscn" id="10_finish"]
 [ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="11_hud"]
+[ext_resource type="PackedScene" path="res://scenes/grao_acucar.tscn" id="12_sugar"]
 
 [node name="Fase2Fogao" type="Node2D"]
 script = ExtResource("1_ctrl")
 level_name = "Fase 2: Fogao e Forno"
-next_level_path = "res://scenes/fase_1_pia.tscn"
+next_level_path = "res://scenes/menu_inicial.tscn"
 
 [node name="Background" type="CanvasLayer" parent="."]
 layer = -1
@@ -162,6 +163,53 @@ launch_velocity = Vector2(650, -750)
 
 [node name="LinhaChegada" parent="World/Objects" instance=ExtResource("10_finish")]
 position = Vector2(5520, 360)
+
+[node name="Collectibles" type="Node2D" parent="World"]
+
+[node name="Grao1" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(650, 455)
+
+[node name="Grao2" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(880, 415)
+
+[node name="Grao3" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(1300, 260)
+
+[node name="Grao4" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(1420, 240)
+
+[node name="Grao5" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(1720, 375)
+
+[node name="Grao6" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(2050, 375)
+
+[node name="Grao7" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(2350, 330)
+
+[node name="Grao8" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(2350, 280)
+
+[node name="Grao9" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(3320, 230)
+
+[node name="Grao10" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(3450, 215)
+
+[node name="Grao11" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(4050, 370)
+
+[node name="Grao12" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(4260, 340)
+
+[node name="Grao13" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(4610, 270)
+
+[node name="Grao14" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(5060, 140)
+
+[node name="Grao15" parent="World/Collectibles" instance=ExtResource("12_sugar")]
+position = Vector2(5400, 315)
 
 [node name="Player" parent="World" instance=ExtResource("2_player")]
 position = Vector2(110, 460)

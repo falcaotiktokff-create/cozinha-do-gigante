@@ -25,13 +25,14 @@ const SUPER_DASH_SPEED := 1080.0
 const SUPER_DASH_DURATION := 0.22
 const DASH_END_DAMP := 0.55
 
-const COLOR_NORMAL := Color(0.95, 0.42, 0.24, 1.0)
-const COLOR_NO_DASH := Color(0.62, 0.34, 0.28, 1.0)
 const COLOR_DASHING := Color(1.0, 0.92, 0.45, 1.0)
 const COLOR_SUPER_DASH := Color(1.0, 0.24, 0.12, 1.0)
 const COLOR_TRAPPED := Color(1.0, 0.65, 0.18, 1.0)
 const COLOR_BADGE_GELATINA := Color(0.92, 0.32, 0.72, 1.0)
 const COLOR_BADGE_PIMENTA := Color(0.96, 0.22, 0.14, 1.0)
+
+var skin_color_normal := Color(0.24, 0.56, 0.96, 1.0)
+var skin_color_no_dash := Color(0.16, 0.36, 0.64, 1.0)
 
 var facing_dir := 1
 var coyote_timer := 0.0
@@ -58,8 +59,21 @@ var on_hot_surface := false
 func _ready() -> void:
 	extra_jumps_remaining = 1 if GameState.has_double_jump() else 0
 	GameState.equipment_changed.connect(_on_equipment_changed)
+	SaveManager.skin_changed.connect(_on_skin_changed)
+	_apply_equipped_skin()
 	_update_visuals()
 	dash_state_changed.emit(can_dash)
+
+
+func _apply_equipped_skin() -> void:
+	var skin := SaveManager.get_equipped_skin_data()
+	skin_color_normal = skin["color"]
+	skin_color_no_dash = skin["no_dash_color"]
+
+
+func _on_skin_changed(_skin_id: String) -> void:
+	_apply_equipped_skin()
+	_update_visuals()
 
 
 func _on_equipment_changed(_equipment_id: String) -> void:
@@ -220,9 +234,9 @@ func _update_visuals() -> void:
 	elif is_dashing:
 		body_rect.color = COLOR_SUPER_DASH if GameState.has_super_dash() else COLOR_DASHING
 	elif can_dash:
-		body_rect.color = COLOR_NORMAL
+		body_rect.color = skin_color_normal
 	else:
-		body_rect.color = COLOR_NO_DASH
+		body_rect.color = skin_color_no_dash
 
 	if facing_dir >= 0:
 		visor_rect.position.x = 4.0

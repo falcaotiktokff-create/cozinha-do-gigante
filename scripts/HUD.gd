@@ -2,10 +2,12 @@ extends CanvasLayer
 
 @onready var level_label: Label = $RootControl/TopBar/LevelLabel
 @onready var equip_label: Label = $RootControl/TopBar/EquipLabel
+@onready var sugar_label: Label = $RootControl/SugarBadge/SugarLabel
 @onready var dash_badge: ColorRect = $RootControl/DashBadge
 @onready var dash_label: Label = $RootControl/DashBadge/DashStatusLabel
 @onready var toast_panel: ColorRect = $RootControl/ToastPanel
 @onready var toast_label: Label = $RootControl/ToastPanel/ToastLabel
+@onready var menu_button: Button = $RootControl/MenuButton
 
 const COLOR_DASH_READY := Color(0.22, 0.72, 0.45, 0.85)
 const COLOR_SUPER_DASH_READY := Color(0.92, 0.26, 0.14, 0.9)
@@ -18,7 +20,10 @@ var dash_available := true
 func _ready() -> void:
 	toast_panel.visible = false
 	GameState.equipment_changed.connect(_on_equipment_changed)
+	SaveManager.sugar_changed.connect(_on_sugar_changed)
+	menu_button.pressed.connect(_on_menu_pressed)
 	refresh_equipment()
+	_on_sugar_changed(SaveManager.sugar_grains)
 
 
 func _process(delta: float) -> void:
@@ -30,6 +35,10 @@ func _process(delta: float) -> void:
 
 func set_level_name(p_name: String) -> void:
 	level_label.text = p_name
+
+
+func _on_sugar_changed(new_total: int) -> void:
+	sugar_label.text = "Acucar: %d" % new_total
 
 
 func _on_equipment_changed(_equipment_id: String) -> void:
@@ -56,3 +65,7 @@ func update_dash_status(available: bool) -> void:
 	else:
 		dash_badge.color = COLOR_DASH_USED
 		dash_label.text = "DASH: RECARREGA NO CHAO"
+
+
+func _on_menu_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/menu_inicial.tscn")
