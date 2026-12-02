@@ -8,6 +8,8 @@ extends CanvasLayer
 @onready var toast_panel: ColorRect = $RootControl/ToastPanel
 @onready var toast_label: Label = $RootControl/ToastPanel/ToastLabel
 @onready var menu_button: Button = $RootControl/MenuButton
+@onready var bottom_left_anchor: Control = $RootControl/BottomLeftAnchor
+@onready var bottom_right_anchor: Control = $RootControl/BottomRightAnchor
 
 const COLOR_DASH_READY := Color(0.22, 0.72, 0.45, 0.85)
 const COLOR_SUPER_DASH_READY := Color(0.92, 0.26, 0.14, 0.9)
@@ -19,6 +21,9 @@ var dash_available := true
 
 func _ready() -> void:
 	toast_panel.visible = false
+	var show_touch := OS.has_feature("mobile") or OS.has_feature("android") or OS.has_feature("ios")
+	bottom_left_anchor.visible = show_touch
+	bottom_right_anchor.visible = show_touch
 	GameState.equipment_changed.connect(_on_equipment_changed)
 	SaveManager.sugar_changed.connect(_on_sugar_changed)
 	menu_button.pressed.connect(_on_menu_pressed)

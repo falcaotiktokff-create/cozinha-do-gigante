@@ -317,7 +317,12 @@ func _update_visuals(delta: float) -> void:
 	else:
 		anim_sprite.modulate = sprite_base_tint
 
-	if anim_sprite.animation != anim_name:
+	if state == State.CROUCH and absf(velocity.x) <= 15.0:
+		if anim_sprite.animation != anim_name:
+			anim_sprite.animation = anim_name
+		anim_sprite.pause()
+		anim_sprite.frame = 0
+	elif anim_sprite.animation != anim_name:
 		anim_sprite.play(anim_name)
 	elif not anim_sprite.is_playing() and state not in [State.JUMP, State.FALL]:
 		anim_sprite.play(anim_name)
