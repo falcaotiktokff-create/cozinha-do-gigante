@@ -8,9 +8,9 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/TorradeiraCatapulta.tscn" id="6_torradeira"]
 [ext_resource type="PackedScene" path="res://scenes/objects/ChapaFogao.tscn" id="7_chapa"]
 [ext_resource type="PackedScene" path="res://scenes/objects/Checkpoint.tscn" id="8_cp"]
-[ext_resource type="PackedScene" path="res://scenes/objects/LinhaChegada.tscn" id="9_finish"]
-[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="10_hud"]
-[ext_resource type="PackedScene" path="res://scenes/TemperoModal.tscn" id="11_modal"]
+[ext_resource type="PackedScene" path="res://scenes/objects/EstacaoEquipamento.tscn" id="9_equip"]
+[ext_resource type="PackedScene" path="res://scenes/objects/LinhaChegada.tscn" id="10_finish"]
+[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="11_hud"]
 
 [node name="Fase2Fogao" type="Node2D"]
 script = ExtResource("1_ctrl")
@@ -63,56 +63,56 @@ color = Color(0.32, 0.1, 0.06, 0.88)
 
 [node name="PlatStart" parent="World/Platforms" instance=ExtResource("4_plat")]
 position = Vector2(0, 520)
-platform_width = 360.0
+platform_width = 430.0
 platform_height = 48.0
 base_color = Color(0.28, 0.24, 0.24, 1)
 top_color = Color(0.56, 0.5, 0.48, 1)
 
 [node name="PlatSafe1" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(790, 460)
-platform_width = 200.0
+position = Vector2(1010, 460)
+platform_width = 210.0
 base_color = Color(0.28, 0.24, 0.24, 1)
 top_color = Color(0.56, 0.5, 0.48, 1)
 
 [node name="PlatAfterToaster1" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(1370, 420)
+position = Vector2(1600, 420)
 platform_width = 240.0
 base_color = Color(0.28, 0.24, 0.24, 1)
 top_color = Color(0.56, 0.5, 0.48, 1)
 
 [node name="PlatCheckpoint" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(2320, 380)
+position = Vector2(2560, 380)
 platform_width = 340.0
 platform_height = 36.0
 base_color = Color(0.24, 0.22, 0.22, 1)
 top_color = Color(0.64, 0.58, 0.54, 1)
 
 [node name="PlatToaster2Base" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(2780, 460)
-platform_width = 180.0
+position = Vector2(3040, 460)
+platform_width = 190.0
 base_color = Color(0.28, 0.24, 0.24, 1)
 top_color = Color(0.56, 0.5, 0.48, 1)
 
 [node name="PlatOvenShelf" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(3380, 360)
+position = Vector2(3640, 380)
 platform_width = 200.0
 base_color = Color(0.28, 0.24, 0.24, 1)
 top_color = Color(0.56, 0.5, 0.48, 1)
 
 [node name="PlatSpongeOven" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(3970, 520)
-platform_width = 170.0
+position = Vector2(4420, 500)
+platform_width = 180.0
 base_color = Color(0.28, 0.24, 0.24, 1)
 top_color = Color(0.56, 0.5, 0.48, 1)
 
 [node name="PlatHighToaster" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(4260, 310)
-platform_width = 200.0
+position = Vector2(4720, 300)
+platform_width = 210.0
 base_color = Color(0.28, 0.24, 0.24, 1)
 top_color = Color(0.56, 0.5, 0.48, 1)
 
 [node name="PlatFinish" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(4840, 360)
+position = Vector2(5320, 360)
 platform_width = 360.0
 platform_height = 42.0
 base_color = Color(0.24, 0.22, 0.22, 1)
@@ -120,51 +120,55 @@ top_color = Color(0.98, 0.86, 0.46, 1)
 
 [node name="Objects" type="Node2D" parent="World"]
 
+[node name="EstacaoPimenta" parent="World/Objects" instance=ExtResource("9_equip")]
+position = Vector2(320, 520)
+equipment_id = "espatula_pimenta"
+display_name = "Espatula de Pimenta"
+pickup_message = "Espatula de Pimenta equipada! Super Dash liberado!"
+
 [node name="Chapa1" parent="World/Objects" instance=ExtResource("7_chapa")]
-position = Vector2(470, 500)
+position = Vector2(550, 500)
 plate_width = 200.0
 
 [node name="Torradeira1" parent="World/Objects" instance=ExtResource("6_torradeira")]
-position = Vector2(910, 404)
+position = Vector2(1140, 404)
 launch_velocity = Vector2(640, -780)
 
 [node name="Chapa2" parent="World/Objects" instance=ExtResource("7_chapa")]
-position = Vector2(1720, 420)
+position = Vector2(1960, 420)
 plate_width = 180.0
 
 [node name="Chapa3" parent="World/Objects" instance=ExtResource("7_chapa")]
-position = Vector2(2020, 380)
+position = Vector2(2260, 380)
 plate_width = 180.0
 
 [node name="Checkpoint" parent="World/Objects" instance=ExtResource("8_cp")]
-position = Vector2(2490, 380)
+position = Vector2(2730, 380)
 
 [node name="Torradeira2" parent="World/Objects" instance=ExtResource("6_torradeira")]
-position = Vector2(2870, 404)
+position = Vector2(3140, 404)
 launch_velocity = Vector2(660, -800)
 
 [node name="Chapa4" parent="World/Objects" instance=ExtResource("7_chapa")]
-position = Vector2(3690, 420)
-plate_width = 170.0
+position = Vector2(3960, 420)
+plate_width = 180.0
 
 [node name="EsponjaOven" parent="World/Objects" instance=ExtResource("5_esponja")]
-position = Vector2(4055, 494)
+position = Vector2(4510, 474)
 
 [node name="Torradeira3" parent="World/Objects" instance=ExtResource("6_torradeira")]
-position = Vector2(4380, 254)
-launch_velocity = Vector2(640, -740)
+position = Vector2(4850, 244)
+launch_velocity = Vector2(650, -750)
 
-[node name="LinhaChegada" parent="World/Objects" instance=ExtResource("9_finish")]
-position = Vector2(5040, 360)
+[node name="LinhaChegada" parent="World/Objects" instance=ExtResource("10_finish")]
+position = Vector2(5520, 360)
 
 [node name="Player" parent="World" instance=ExtResource("2_player")]
-position = Vector2(120, 460)
+position = Vector2(110, 460)
 
 [node name="HorizontalCamera" type="Camera2D" parent="World"]
 position = Vector2(640, 360)
 script = ExtResource("3_camera")
 target_path = NodePath("../Player")
 
-[node name="HUD" parent="." instance=ExtResource("10_hud")]
-
-[node name="TemperoModal" parent="." instance=ExtResource("11_modal")]
+[node name="HUD" parent="." instance=ExtResource("11_hud")]

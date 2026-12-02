@@ -6,14 +6,15 @@
 [ext_resource type="PackedScene" path="res://scenes/Platform.tscn" id="4_plat"]
 [ext_resource type="PackedScene" path="res://scenes/objects/EsponjaTrampolim.tscn" id="5_esponja"]
 [ext_resource type="PackedScene" path="res://scenes/objects/Checkpoint.tscn" id="6_cp"]
-[ext_resource type="PackedScene" path="res://scenes/objects/LinhaChegada.tscn" id="7_finish"]
-[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="8_hud"]
-[ext_resource type="PackedScene" path="res://scenes/TemperoModal.tscn" id="9_modal"]
+[ext_resource type="PackedScene" path="res://scenes/objects/EstacaoEquipamento.tscn" id="7_equip"]
+[ext_resource type="PackedScene" path="res://scenes/objects/LinhaChegada.tscn" id="8_finish"]
+[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="9_hud"]
 
 [node name="Fase1Pia" type="Node2D"]
 script = ExtResource("1_ctrl")
 level_name = "Fase 1: Pia e Balcao"
 next_level_path = "res://scenes/fase_2_fogao.tscn"
+reset_equipment_on_start = true
 
 [node name="Background" type="CanvasLayer" parent="."]
 layer = -1
@@ -103,50 +104,44 @@ base_color = Color(0.36, 0.48, 0.56, 1)
 top_color = Color(0.88, 0.94, 0.98, 1)
 
 [node name="PlatCheckpoint" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(2320, 380)
-platform_width = 320.0
+position = Vector2(2320, 420)
+platform_width = 380.0
 platform_height = 36.0
 base_color = Color(0.3, 0.44, 0.52, 1)
 top_color = Color(0.88, 0.96, 0.98, 1)
 
-[node name="PlatPrecision1" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(2760, 380)
-platform_width = 130.0
+[node name="PlatDoubleJump1" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(2830, 270)
+platform_width = 180.0
 base_color = Color(0.36, 0.48, 0.56, 1)
 top_color = Color(0.88, 0.94, 0.98, 1)
 
-[node name="PlatPrecision2" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(3020, 340)
-platform_width = 130.0
+[node name="PlatDoubleJump2" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(3140, 175)
+platform_width = 180.0
 base_color = Color(0.36, 0.48, 0.56, 1)
 top_color = Color(0.88, 0.94, 0.98, 1)
 
 [node name="PlatSponge3" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(3280, 520)
+position = Vector2(3460, 480)
 platform_width = 180.0
 base_color = Color(0.36, 0.48, 0.56, 1)
 top_color = Color(0.88, 0.94, 0.98, 1)
 
-[node name="PlatSpongeChain" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(3600, 320)
-platform_width = 180.0
+[node name="PlatHighClimb" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(3780, 230)
+platform_width = 190.0
 base_color = Color(0.36, 0.48, 0.56, 1)
 top_color = Color(0.88, 0.94, 0.98, 1)
 
-[node name="PlatUpperShelf" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(3960, 220)
-platform_width = 220.0
-base_color = Color(0.36, 0.48, 0.56, 1)
-top_color = Color(0.88, 0.94, 0.98, 1)
-
-[node name="PlatFinalApproach" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(4320, 380)
-platform_width = 180.0
+[node name="PlatUpperStep" parent="World/Platforms" instance=ExtResource("4_plat")]
+position = Vector2(4110, 165)
+platform_width = 190.0
 base_color = Color(0.36, 0.48, 0.56, 1)
 top_color = Color(0.88, 0.94, 0.98, 1)
 
 [node name="PlatFinish" parent="World/Platforms" instance=ExtResource("4_plat")]
-position = Vector2(4640, 380)
+position = Vector2(4460, 340)
 platform_width = 340.0
 platform_height = 42.0
 base_color = Color(0.3, 0.44, 0.52, 1)
@@ -161,16 +156,19 @@ position = Vector2(1180, 514)
 position = Vector2(2080, 514)
 
 [node name="Checkpoint" parent="World/Objects" instance=ExtResource("6_cp")]
-position = Vector2(2480, 380)
+position = Vector2(2440, 420)
+
+[node name="EstacaoGelatina" parent="World/Objects" instance=ExtResource("7_equip")]
+position = Vector2(2610, 420)
+equipment_id = "batedor_gelatina"
+display_name = "Batedor de Gelatina"
+pickup_message = "Batedor de Gelatina equipado! Pulo Duplo liberado!"
 
 [node name="Esponja3" parent="World/Objects" instance=ExtResource("5_esponja")]
-position = Vector2(3370, 494)
+position = Vector2(3550, 454)
 
-[node name="Esponja4" parent="World/Objects" instance=ExtResource("5_esponja")]
-position = Vector2(3690, 294)
-
-[node name="LinhaChegada" parent="World/Objects" instance=ExtResource("7_finish")]
-position = Vector2(4840, 380)
+[node name="LinhaChegada" parent="World/Objects" instance=ExtResource("8_finish")]
+position = Vector2(4660, 340)
 
 [node name="Player" parent="World" instance=ExtResource("2_player")]
 position = Vector2(120, 480)
@@ -180,6 +178,4 @@ position = Vector2(640, 360)
 script = ExtResource("3_camera")
 target_path = NodePath("../Player")
 
-[node name="HUD" parent="." instance=ExtResource("8_hud")]
-
-[node name="TemperoModal" parent="." instance=ExtResource("9_modal")]
+[node name="HUD" parent="." instance=ExtResource("9_hud")]
