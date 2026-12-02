@@ -53,21 +53,15 @@ const STAND_COLLISION_POS := Vector2(0.0, 0.0)
 const CROUCH_COLLISION_SIZE := Vector2(32.0, 24.0)
 const CROUCH_COLLISION_POS := Vector2(0.0, 12.0)
 
-const COLOR_DASHING := Color(1.0, 0.92, 0.45, 1.0)
-const COLOR_SUPER_DASH := Color(1.0, 0.24, 0.12, 1.0)
-const COLOR_TRAPPED := Color(1.0, 0.65, 0.18, 1.0)
-const COLOR_BADGE_GELATINA := Color(0.92, 0.32, 0.72, 1.0)
-const COLOR_BADGE_PIMENTA := Color(0.96, 0.22, 0.14, 1.0)
-
-const PLAYER_ASSETS_DIR := "res://assets/player/"
-const MAX_FRAMES_PER_ANIM := 16
+const COLOR_DASHING := Color(1.0, 0.94, 0.65, 1.0)
+const COLOR_SUPER_DASH := Color(1.0, 0.55, 0.35, 1.0)
+const COLOR_TRAPPED := Color(1.0, 0.78, 0.45, 1.0)
 
 var state: State = State.IDLE
 var facing_dir := 1
 var is_crouching := false
 
-var skin_color_normal := Color(0.24, 0.56, 0.96, 1.0)
-var skin_color_no_dash := Color(0.16, 0.36, 0.64, 1.0)
+var sprite_base_tint := Color.WHITE
 
 var coyote_timer := 0.0
 var jump_buffer_timer := 0.0
@@ -87,15 +81,11 @@ var was_on_floor := true
 var last_fall_speed := 0.0
 
 var visual_scale := Vector2.ONE
-var loaded_anims: Dictionary = {}
 
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var visual_pivot: Node2D = $VisualPivot
 @onready var anim_sprite: AnimatedSprite2D = $VisualPivot/AnimatedSprite2D
 @onready var fallback_visual: Node2D = $VisualPivot/FallbackVisual
-@onready var body_rect: ColorRect = $VisualPivot/FallbackVisual/BodyRect
-@onready var visor_rect: ColorRect = $VisualPivot/FallbackVisual/VisorRect
-@onready var equip_badge: ColorRect = $VisualPivot/FallbackVisual/EquipBadgeRect
 
 
 func _ready() -> void:
@@ -103,49 +93,20 @@ func _ready() -> void:
 	extra_jumps_remaining = 1 if GameState.has_double_jump() else 0
 	GameState.equipment_changed.connect(_on_equipment_changed)
 	SaveManager.skin_changed.connect(_on_skin_changed)
+	fallback_visual.visible = false
+	anim_sprite.visible = true
+	anim_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_apply_equipped_skin()
-	_load_hand_painted_sprites()
 	_update_visuals(0.0)
 	dash_state_changed.emit(can_dash)
 
 
-func _load_hand_painted_sprites() -> void:
-	var sf := anim_sprite.sprite_frames
-	if sf == null:
-		sf = SpriteFrames.new()
-		anim_sprite.sprite_frames = sf
-
-	for anim_name in STATE_ANIM_NAMES.values():
-		if not sf.has_animation(anim_name):
-			sf.add_animation(anim_name)
-		sf.clear(anim_name)
-
-		var found_frames: Array[Texture2D] = []
-		for i in range(1, MAX_FRAMES_PER_ANIM + 1):
-			var seq_path := "%s%s_%d.png" % [PLAYER_ASSETS_DIR, anim_name, i]
-			if ResourceLoader.exists(seq_path):
-				var tex := load(seq_path) as Texture2D
-				if tex != null:
-					found_frames.append(tex)
-			elif i == 1:
-				var single_path := "%s%s.png" % [PLAYER_ASSETS_DIR, anim_name]
-				if ResourceLoader.exists(single_path):
-					var tex := load(single_path) as Texture2D
-					if tex != null:
-						found_frames.append(tex)
-				break
-			else:
-				break
-
-		for tex in found_frames:
-			sf.add_frame(anim_name, tex)
-		loaded_anims[anim_name] = found_frames.size() > 0
-
-
 func _apply_equipped_skin() -> void:
-	var skin := SaveManager.get_equipped_skin_data()
-	skin_color_normal = skin["color"]
-	skin_color_no_dash = skin["no_dash_color"]
+	if SaveManager.equipped_skin == "padrao":
+		sprite_base_tint = Color.WHITE
+	else:
+		var skin := SaveManager.get_equipped_skin_data()
+		sprite_base_tint = Color.WHITE.lerp(skin["color"], 0.28)
 
 
 func _on_skin_changed(_skin_id: String) -> void:
@@ -168,7 +129,7 @@ func _physics_process(delta: float) -> void:
 			velocity = toaster_launch_velocity
 			facing_dir = 1 if toaster_launch_velocity.x >= 0.0 else -1
 			_recharge_air_moves()
-			_apply_squash_stretch(Vector2(0.76, 1.28))
+			_apply_squash_stretch(Vector2(0.78, 1.24))
 			state = State.JUMP
 		_update_visuals(delta)
 		return
@@ -177,7 +138,7 @@ func _physics_process(delta: float) -> void:
 
 	if on_floor and not was_on_floor:
 		var impact := clampf(last_fall_speed / MAX_FALL_SPEED, 0.25, 1.0)
-		_apply_squash_stretch(Vector2(1.0 + 0.28 * impact, 1.0 - 0.26 * impact))
+		_apply_squash_stretch(Vector2(1.0 + 0.24 * impact, 1.0 - 0.22 * impact))
 
 	if on_floor:
 		coyote_timer = COYOTE_TIME
@@ -234,13 +195,13 @@ func _physics_process(delta: float) -> void:
 				velocity.y = JUMP_VELOCITY
 				jump_buffer_timer = 0.0
 				coyote_timer = 0.0
-				_apply_squash_stretch(Vector2(0.80, 1.24))
+				_apply_squash_stretch(Vector2(0.82, 1.22))
 			elif extra_jumps_remaining > 0:
 				_set_crouch_collision(false)
 				velocity.y = DOUBLE_JUMP_VELOCITY
 				extra_jumps_remaining -= 1
 				jump_buffer_timer = 0.0
-				_apply_squash_stretch(Vector2(0.82, 1.22))
+				_apply_squash_stretch(Vector2(0.84, 1.20))
 
 		if Input.is_action_just_released("jump") and velocity.y < 0.0:
 			velocity.y *= JUMP_CUT_MULT
@@ -267,11 +228,11 @@ func _update_crouch_state(wants_crouch: bool, on_floor: bool) -> void:
 	if wants_crouch and on_floor:
 		if not is_crouching:
 			_set_crouch_collision(true)
-			_apply_squash_stretch(Vector2(1.16, 0.84))
+			_apply_squash_stretch(Vector2(1.14, 0.86))
 	elif is_crouching:
 		if _can_stand_up():
 			_set_crouch_collision(false)
-			_apply_squash_stretch(Vector2(0.90, 1.12))
+			_apply_squash_stretch(Vector2(0.92, 1.10))
 
 
 func _set_crouch_collision(enable: bool) -> void:
@@ -310,7 +271,7 @@ func _enter_dash(input_x: float) -> void:
 	can_dash = false
 	jump_buffer_timer = 0.0
 	velocity = dash_direction * current_dash_speed
-	_apply_squash_stretch(Vector2(1.28, 0.76))
+	_apply_squash_stretch(Vector2(1.24, 0.78))
 	dash_state_changed.emit(false)
 
 
@@ -331,83 +292,35 @@ func _apply_squash_stretch(target: Vector2) -> void:
 	visual_scale = target
 
 
-func _get_state_target_scale() -> Vector2:
-	match state:
-		State.CROUCH:
-			return Vector2(1.16, 0.52)
-		State.JUMP:
-			return Vector2(0.88, 1.14)
-		State.FALL:
-			return Vector2(0.92, 1.08)
-		State.DASH:
-			return Vector2(1.22, 0.80)
-		State.SPRINT:
-			return Vector2(1.06, 0.96)
-		_:
-			return Vector2.ONE
-
-
 func _update_visuals(delta: float) -> void:
 	var anim_name: String = STATE_ANIM_NAMES[state]
-	var has_png: bool = loaded_anims.get(anim_name, false)
 
-	var target_scale := _get_state_target_scale()
-	if has_png:
-		target_scale = Vector2.ONE
 	if delta > 0.0:
 		var smooth := 1.0 - exp(-14.0 * delta)
-		visual_scale = visual_scale.lerp(target_scale, smooth)
+		visual_scale = visual_scale.lerp(Vector2.ONE, smooth)
 	else:
-		visual_scale = target_scale
+		visual_scale = Vector2.ONE
 
 	visual_pivot.scale = visual_scale
 	visual_pivot.rotation = lerpf(
 		visual_pivot.rotation,
-		(float(facing_dir) * 0.08) if state == State.SPRINT else 0.0,
+		(float(facing_dir) * 0.05) if state == State.DASH else 0.0,
 		1.0 - exp(-16.0 * maxf(delta, 0.016))
 	)
 
-	if has_png:
-		anim_sprite.visible = true
-		fallback_visual.visible = false
-		anim_sprite.flip_h = facing_dir < 0
-		if anim_sprite.animation != anim_name or not anim_sprite.is_playing():
-			anim_sprite.play(anim_name)
-	else:
-		anim_sprite.visible = false
-		fallback_visual.visible = true
-		_update_fallback_colors()
-
-
-func _update_fallback_colors() -> void:
-	if GameState.has_double_jump():
-		equip_badge.visible = true
-		equip_badge.color = COLOR_BADGE_GELATINA
-	elif GameState.has_super_dash():
-		equip_badge.visible = true
-		equip_badge.color = COLOR_BADGE_PIMENTA
-	else:
-		equip_badge.visible = false
+	anim_sprite.flip_h = facing_dir < 0
 
 	if is_locked_in_toaster:
-		body_rect.color = COLOR_TRAPPED
+		anim_sprite.modulate = COLOR_TRAPPED
 	elif state == State.DASH:
-		body_rect.color = COLOR_SUPER_DASH if GameState.has_super_dash() else COLOR_DASHING
-	elif state == State.SPRINT:
-		body_rect.color = skin_color_normal.lightened(0.16)
-	elif state == State.CROUCH:
-		body_rect.color = skin_color_normal.darkened(0.14)
-	elif can_dash:
-		body_rect.color = skin_color_normal
+		anim_sprite.modulate = COLOR_SUPER_DASH if GameState.has_super_dash() else COLOR_DASHING
 	else:
-		body_rect.color = skin_color_no_dash
+		anim_sprite.modulate = sprite_base_tint
 
-	if facing_dir >= 0:
-		visor_rect.position.x = 4.0
-		equip_badge.position.x = -22.0
-	else:
-		visor_rect.position.x = -14.0
-		equip_badge.position.x = 14.0
+	if anim_sprite.animation != anim_name:
+		anim_sprite.play(anim_name)
+	elif not anim_sprite.is_playing() and state not in [State.JUMP, State.FALL]:
+		anim_sprite.play(anim_name)
 
 
 func bounce(force_y: float) -> void:
@@ -418,7 +331,7 @@ func bounce(force_y: float) -> void:
 	coyote_timer = 0.0
 	jump_buffer_timer = 0.0
 	_recharge_air_moves()
-	_apply_squash_stretch(Vector2(0.76, 1.30))
+	_apply_squash_stretch(Vector2(0.76, 1.28))
 
 
 func lock_in_toaster(anchor_pos: Vector2, duration: float, launch_vel: Vector2) -> void:
@@ -431,7 +344,7 @@ func lock_in_toaster(anchor_pos: Vector2, duration: float, launch_vel: Vector2) 
 	toaster_launch_velocity = launch_vel
 	velocity = Vector2.ZERO
 	global_position = anchor_pos
-	_apply_squash_stretch(Vector2(1.20, 0.78))
+	_apply_squash_stretch(Vector2(1.18, 0.80))
 
 
 func trigger_hazard(_reason: String, _fallback_pos: Vector2 = Vector2.ZERO) -> void:
